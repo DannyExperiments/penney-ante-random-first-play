@@ -1,0 +1,13 @@
+1288 ordered pairs cross-checked with exact absorbing chains
+3160 two-period graphs checked at the Fine-Wilf threshold
+ n    mean minimum penalty    scaled coefficient
+ 3              1.00000000    0.19444444
+ 4              2.25000000    0.25148810
+ 5              2.37500000    0.33289627
+ 6              3.62500000    0.34115722
+ 7              3.93750000    0.37900236
+ 8              4.50000000    0.39912157
+ 9              4.72656250    0.42349539
+10              5.18359375    0.43761240
+11              5.40234375    0.45408969
+12              5.59375000    0.46820972

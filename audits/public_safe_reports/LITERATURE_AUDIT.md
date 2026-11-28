@@ -1,0 +1,16 @@
+# Literature audit
+
+Bounded primary-source comparison through 28 November 2026. Confidence that the proof differs from the identified prior results is high. Confidence about priority across all literature is moderate.
+
+| Primary source | Exact scope and comparison |
+|---|---|
+| [Phillips and Hildebrand, Integers 21 (2021), A27](https://math.colgate.edu/~integers/v27/v27.pdf) | Proposition 2.3 provides Conway's odds. Section 7, p. 23 states Conjecture 7.1 and equation (7.4) for uniform first play and ordinary optimal reply. The flipped minimax first-player result is Theorem 4. Conjecture 7.3 and (7.6), p. 25 concern optimal flipped replies to a fixed first word. The worked numerical tables do not prove either general statement. |
+| [Phillips and Hildebrand, arXiv 2107.06952v1](https://arxiv.org/abs/2107.06952) | Sole indexed arXiv version as checked. The corresponding conjecture pages are 24 and 26. The journal pagination is used in the paper. |
+| [Guibas and Odlyzko, JCTA 30 (1981), 183–208](https://doi.org/10.1016/0097-3165(81)90005-4) and [Felix, EJC 13 (2006), R35](https://www2.math.ethz.ch/EMIS/journals/EJC/Volume_13/PDF/v13i1r35.pdf) | Ordinary game response rules. The two legal prepended-bit choices supply the optimization domain for Q2597. The pointwise rules do not estimate the average minimum penalty. They optimize the opposite objective from Q2598. |
+| [Fine and Wilf, Proc. AMS 16 (1965)](https://doi.org/10.1090/S0002-9939-1965-0174934-9) and [Rankin, arXiv:0906.1780](https://arxiv.org/abs/0906.1780) | Periodicity threshold and its graph formalism. Q2597 applies the forest at this known threshold to bound simultaneous occurrence of large borders with opposite prepended bits. |
+| [Miller, Theory and Decision 101 (2026), 103–117](https://link.springer.com/article/10.1007/s11238-026-10123-w) | No-arbitrage derivation of Conway's odds for fixed pairs and duration results. The formula evaluates each pair used in both proofs. The asymptotic expectation and all-optimal-replies restriction are separate conclusions. |
+| [Drexel, Peng and Richey, Word length, bias and bijections in Penney’s ante, EJC 32 (2025), P4.57](https://www.combinatorics.org/ojs/index.php/eljc/article/download/v32i4p57/pdf/) | Theorems 8 and 9 treat length disparity and favorable words for a fixed opponent in ordinary play. Its biased-coin conjecture changes the law and objective from the fair flipped problem. |
+| [Coin flipping and waiting times paradoxes, arXiv:2601.16580](https://arxiv.org/html/2601.16580v1) | Section III uses stochastic dominance of individual waiting times. Section IV uses independent-stream races and varies the coin bias. Neither setting is the shared-stream optimization in the two conjectures. |
+| [Choudhury, arXiv:2611.28063](https://arxiv.org/abs/2611.28063) | Rotation beats a fixed relative-order pattern of independent continuous draws. Its strategies and alphabet differ from fair-coin words, and it concerns ordinary first occurrence. |
+
+Search terms included the source authors, Conjectures 7.1 and 7.3, (7.4) and (7.6), ordinary random-first optimal play, the n/2^n scale, and flipped, reverse and misère Penney-Ante along with the four-word rule. No matching resolution surfaced in this pass. The comparison supports a contribution relative to the named results and leaves absolute priority open.

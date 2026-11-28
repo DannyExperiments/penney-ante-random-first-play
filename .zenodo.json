@@ -1,0 +1,21 @@
+{
+  "title": "Random First Play in the Penney-Ante Game",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "creators": [
+    {
+      "name": "DannyExperiments"
+    }
+  ],
+  "keywords": [
+    "Penney-Ante",
+    "Conway correlation",
+    "word overlaps",
+    "fair coin tosses",
+    "Fine–Wilf theorem",
+    "asymptotic probability",
+    "random first play"
+  ],
+  "description": "Against a uniformly random first word of length n, the ordinary-game second player’s optimal win probability is 2/3 + (2/3)n·2⁻ⁿ + O(2⁻ⁿ). This proves Conjecture 7.1 and identifies c = 2/3 in its stronger form (7.4).\n\nThe ordinary best reply prepends one of two bits to W, the first word with its final bit removed. The graph shows W = 010010. Its period-3 edges are (1,4), (2,5), (3,6). The period-5 edge is (1,6). They form two components, so just two free bits survive the four equality constraints. This example illustrates the forest estimate used to bound the expected smaller border penalty.\n\nPhillips and Hildebrand posed the precise question in Section 7 of their 2021 paper. Classical Conway correlation formulas provide the odds. Guibas and Odlyzko reduce the ordinary response to a prepended bit. The contribution is the expected minimum-penalty bound using the two-period forest and a uniformly controlled linearization.\n\nExact rational averages through n = 12, all possible replies through n = 7, and 3,160 two-period graphs at the Fine–Wilf threshold. The absorbing-chain cross-check covers all 1,288 distinct ordered pairs for n = 3–5.\n\nThe proof uses fair independent tosses and distinct equal-length binary words. The analytic proof is independent of finite corroboration. No Lean formalization was attempted. Internally reviewed, not peer reviewed. The bounded literature comparison found no matching resolution in the sources examined.\n\nThe discovery project attributes the candidate to ChatGPT Astra 6.2 (OpenAI). ChatGPT Astra 6.2 in Codex reviewed the mathematics. GPT-6.2 Sol checked the primary literature. OpenAI Codex prepared the manuscript, independent replay and illustrated guide. DannyExperiments is the citation identity.\n\nArchived version v1.0.0. Source repository https://github.com/DannyExperiments/penney-ante-random-first-play. The six files are the paper, LaTeX source, bibliography, citation metadata, checksum ledger and complete replayable public evidence ZIP."
+}

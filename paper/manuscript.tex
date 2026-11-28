@@ -1,0 +1,82 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amssymb}
+\DeclareMathSizes{10.95}{10.95}{8}{8}
+\DeclareMathSizes{10}{10}{8}{8}
+\DeclareMathSizes{9}{9}{8}{8}
+\DeclareMathSizes{8}{8}{8}{8}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\raggedbottom
+\emergencystretch=2em
+\title{Random First Play in the Penney-Ante Game}
+\begin{document}
+\begin{abstract}
+Suppose the first player chooses a uniform binary word of length $n$ and the second player observes it and replies optimally in the ordinary fair-coin Penney-Ante game. The second player's average winning probability is $2/3+(2/3)n2^{-n}+O(2^{-n})$. This establishes Conjecture 7.1 and the stronger equation (7.4) of Phillips and Hildebrand with leading constant $2/3$.
+\end{abstract}
+\maketitle
+
+\section{The average best reply}
+Fix $n\ge3$. After Player I chooses a word $A\in\{0,1\}^n$, Player II chooses a distinct word $B$.
+The players toss independent fair coins until either word occurs as a contiguous block. The owner of the first word to occur wins. Write $p_n$ for Player II's winning probability when $A$ is uniform and Player II replies optimally.
+Phillips and Hildebrand \cite[Section 7, p.~23]{ph} conjectured that $p_n-2/3=O(n2^{-n})$ and proposed the stronger asymptotic $p_n-2/3\sim cn2^{-n}$ with $c>0$.
+
+\begin{theorem}
+Set $N=2^n$. Then $p_n=2/3+2n/(3N)+O(1/N)$.
+\end{theorem}
+
+For words $X,Y$ of equal length, write
+\[
+ C(X,Y)=\sum_{\substack{k\ge 1\\ \operatorname{suf}_k(X)=\operatorname{pre}_k(Y)}}2^k,
+\]
+where $k$ runs through lengths within the word. Thus $C$ is twice the normalization of \cite{ph,go}. By Conway's formula \cite[Proposition 2.3]{ph}, Player II wins with probability $U/(U+V)$ for $U=C(A,A)-C(A,B)$ and $V=C(B,B)-C(B,A)$. Both differences are positive, since the cross terms lack the full overlap. The optimal-response result of Guibas and Odlyzko \cite[Theorem~1.6]{go}, also stated in \cite[p.~4]{ph}, guarantees a maximizing reply among $B_x=xW$ with $x\in\{0,1\}$ and $W=a_1\cdots a_{n-1}$. Omit $B_x=A$ on the two constant first words.
+
+\section{Linearization with a uniform error bound}
+Write $a=C(A,A)-N$, $b_x=C(B_x,B_x)-N$, $e_x=C(A,B_x)$, and $d=C(B_x,A)-N/2$ for a legal reply. The length $n-1$ overlap from $B_x$ to $A$ is automatic, and every shorter overlap is a proper border of $W$, meaning a common prefix and suffix shorter than $W$. Thus $d$ is independent of $x$.
+
+For a uniform word of length $m$, a proper border of length $k$ is equivalent to period $m-k$, which means equality between any positions at distance $m-k$. The first $m-k$ bits determine the rest. This gives border probability $2^{-k}$, even for overlapping borders, and hence $\mathbb E a=n-1$ and $\mathbb E d=n-2$. If $L$ is the longest proper border length, with $L=0$ for a borderless word, the sum of proper border weights is at most $2^{L+1}$. Its second moment is at most $4(1+\sum_{k=1}^{m-1}2^{2k}2^{-k})=O(2^m)$, using $\Pr(L=k)\le 2^{-k}$ for $k>0$. In particular $\mathbb E(a^2+d^2)=O(N)$. Define $b_x$ also for illegal replies by the same autocorrelation formula. For fixed $x$, $B_x$ is uniform conditional on its first bit, so the second moment of $b_x$ is bounded by twice the unconditional bound and is $O(N)$. An overlap of length $k\ge 2$ from $A$ to $B_x$ gives a proper border of length $k-1$ in $B_x$: drop the last bit of each matching block and use the fact that $W$ is a suffix of $B_x$. Therefore $e_x\le 2+2b_x$ for legal replies.
+
+For all distinct $A,B$ the denominator $U+V$ is at least $N/2$. If at least one cross-correlation misses length $n-1$, their sum is at most $(N-2)+(N/2-2)$, while the two autocorrelations sum to at least $2N$. If both cross-correlations have length $n-1$, the two words are one-place shifts of each other on their overlaps, forcing period $2$. Since they are distinct, they are the two opposite alternating words. Only lengths $n-1,n-3,\ldots$ can match across these two words, so each cross-correlation is at most $2N/3$. In this case $U+V\ge 2N/3$.
+
+Let $s=a-e_x$ and $t=b_x-d$. The exact identity
+\[
+ \frac{U}{U+V}-\frac23
+   =\frac{s-2t}{3(3N/2+s+t)}
+\]
+differs from $2(s-2t)/(9N)$ by $O((|s|+|t|)^2/N^2)$, by subtraction and $3(U+V)\ge 3N/2$. The expected maximum absolute error over the legal replies is $O(1/N)$ because the maximum is bounded by the sum and the second moments above apply. Since taking a maximum is Lipschitz in maximum absolute error, it follows that
+\[
+ p_n=\frac23+\frac{2}{9N}\mathbb E\!\left[
+ a+2d-\min_{\text{legal }x}(e_x+2b_x)
+ \right]+O(N^{-1}).
+\]
+
+\section{The simultaneous border bound}
+Let $m=n-1$ and let $L_x$ be the longest proper border length of $B_x$, or zero if there is none. For $1\le k\le m$, put $p=n-k$. The suffix of $B_x$ of length $k$ is $W_p\cdots W_m$ and the prefix is $xW_1\cdots W_{k-1}$. Thus this border exists exactly when $W$ has period $p$ and $W_p=x$. Two positive border lengths $k,\ell$ for $B_0,B_1$ require distinct periods $p=n-k$, $q=n-\ell$, with $W_p\ne W_q$.
+
+Put $g=\gcd(p,q)$ and $M=p+q-g$. If $m\ge M$, Fine--Wilf \cite{fw} gives period $g$ and $W_p=W_q$, which rules out the event. For $m<M$, consider the undirected graph on $1,\ldots,M$ with edges of differences $p$ and $q$. This graph has exactly $g$ components: edges preserve residue classes modulo $g$, and if a residue class split into two components we could label one component $1$ and all others $0$ to violate Fine--Wilf. Since the number of edges is $(M-p)+(M-q)=M-g$, this is a forest (see also the graph framework of \cite{rankin}). Its induced subgraph on $1,\ldots,m$ has $(m-p)+(m-q)=k+\ell-2$ distinct edges and is also a forest. A uniform labeling of that forest satisfies every edge equality with probability $2^{-(k+\ell-2)}$, by counting one free bit per component. The additional restriction $W_p\ne W_q$ can only decrease this probability.
+
+When $L_0,L_1>0$, their realized lengths occur among these two-border events. Otherwise $2^{\min(L_0,L_1)}=1$. Hence
+\[
+ \mathbb E\,2^{\min(L_0,L_1)}
+ \le 1+4\sum_{j\ge1}(2j-1)2^{-j},
+\]
+where the sum groups positive pairs $(k,\ell)$ by $j=\max(k,\ell)$. For two legal replies, $e_x+2b_x\le 2+4b_x$ and $b_x\le2^{L_x+1}$ imply a bounded expected minimum. The two constant first words contribute $O(1)$ as well, since their total probability is $2/N$ and the sole legal reply has penalty $O(N)$. Thus
+\[
+ \mathbb E\!\left[a+2d-\min_{\text{legal }x}(e_x+2b_x)\right]
+ = (n-1)+2(n-2)+O(1),
+\]
+giving the theorem.
+
+\newpage
+\section{An example and comparison}
+With $A=00010$, $W=0001$, the autocorrelation correction of $A$ is $2$ and $d=0$. The two replies $00001$ and $10001$ have proper border weights $0$ and $2$, respectively, with $e_0=2$ and $e_1=4$. The ordinary winning probabilities are $2/3$ and $5/8$.
+
+The known optimal-response rules \cite{go,felix} reduce the pointwise optimization to a choice of the prepended bit. The expectation of the smaller border penalty is the additional ingredient here. The no-arbitrage derivation in \cite{miller} gives the same pairwise odds and also studies duration. Our estimate concerns the average after optimal response to a uniform first word. The finite checks accompanying this paper corroborate the overlap identities.
+
+\paragraph{Research disclosure.}
+The discovery project attributes the candidate to ChatGPT Astra 6.2 (OpenAI).
+ChatGPT Astra 6.2 in Codex reviewed the mathematics, GPT-6.2 Sol checked the primary literature, and OpenAI Codex prepared the manuscript and replay.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}

@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "Please cite the archived version of this mathematical result."
+type: software
+title: "Random First Play in the Penney-Ante Game"
+authors:
+  - name: "DannyExperiments"
+version: "1.0.0"
+repository-code: "https://github.com/DannyExperiments/penney-ante-random-first-play"
+doi: "10.5281/zenodo.24624856"
+date-released: "2026-11-28"
+keywords:
+  - "Penney-Ante"
+  - "Conway correlation"
+  - "word overlaps"
+  - "fair coin tosses"
+  - "Fine–Wilf theorem"
+  - "asymptotic probability"
+  - "random first play"

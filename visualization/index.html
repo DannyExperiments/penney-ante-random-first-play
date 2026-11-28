@@ -1,0 +1,58 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Penney-Ante reply explorer</title>
+<style>
+:root{color-scheme:dark;font:16px/1.5 system-ui;background:#0e1e32;color:#f2f6fa}*{box-sizing:border-box}main{max-width:58rem;margin:auto;padding:clamp(1rem,4vw,3rem)}h1{margin:0 0 .8rem;font-size:clamp(2rem,5vw,3rem);line-height:1.08}p{max-width:58ch}label{display:block;margin-top:1rem;font-weight:650}input,button{font:inherit;border:1px solid #81a4c2;padding:.45rem .65rem;border-radius:.4rem;background:#152940;color:inherit;max-width:100%}button{margin-top:1rem;border-color:#71efd5}button:hover{background:#22415a}table{width:100%;border-collapse:collapse;margin-top:1rem;text-align:left}td,th{padding:.55rem .45rem;border-bottom:1px solid #4d6884}output{display:block;color:#71efd5;margin-top:1rem}code{color:#ffcd83}@media(max-width:430px){table{font-size:.85rem}td,th{padding:.42rem .22rem}}
+</style>
+<main><h1>Ordinary Penney-Ante replies</h1><p>Compare the two prepend-bit candidates and inspect their border penalties.</p>
+<form id="form"><label for="first">First word A</label><input id="first" required pattern="[01]{3,9}" value="00010" inputmode="numeric">
+<label for="reply">Compare a legal reply</label><input id="reply" pattern="[01]{3,9}" value="00100" inputmode="numeric">
+<br><button>Compute exact probabilities</button></form>
+<output id="status" aria-live="polite"></output>
+<table><thead><tr><th>Reply</th><th>Type</th><th>Win probability</th><th>Penalty</th></tr></thead><tbody id="results"></tbody></table><p>Each overlap of length k contributes <code>2^k</code>. The table uses Conway’s formula for distinct words of the same length. Enter 3–9 bits.</p>
+</main>
+<script>
+const flipped = false;
+const first = document.querySelector('#first');
+const reply = document.querySelector('#reply');
+const statusOutput = document.querySelector('#status');
+const results = document.querySelector('#results');
+function correlation(a,b) {
+  let total = 0;
+  for (let k=1;k<=a.length;k++) if (a.slice(-k)===b.slice(0,k)) total += 2**k;
+  return total;
+}
+function gcd(a,b) {return b===0?a:gcd(b,a%b);}
+function calculate(event) {
+  event?.preventDefault();
+  const a = first.value, b = reply.value;
+  results.replaceChildren();
+  if (!/^[01]{3,9}$/.test(a) || (b && (!/^[01]+$/.test(b) || a.length!==b.length || a===b))) {
+    statusOutput.textContent='Enter a first word and, if supplied, a distinct reply of the same length.';
+    return;
+  }
+  const n = a.length, N = 2**n;
+  const baseline = (a[0]==='0'?'1':'0').repeat(n);
+  const candidates = new Set(flipped ? ['0'.repeat(n),'1'.repeat(n),a.slice(1)+'0',a.slice(1)+'1'] : ['0'+a.slice(0,-1),'1'+a.slice(0,-1)]);
+  candidates.delete(a);
+  const listed = new Set(candidates);
+  if (b) listed.add(b);
+  let best = [];
+  for (const word of listed) {
+    const e = correlation(a,word), own = correlation(word,word), overlap = correlation(word,a);
+    const u = correlation(a,a)-e, v = own-overlap;
+    const numerator = flipped?v:u, denominator=u+v;
+    const divisor = gcd(numerator,denominator);
+    const row = results.insertRow();
+    const role = flipped&&word===baseline?'Opposite constant':candidates.has(word)?'Candidate':'Outside';
+    for (const value of [word,role,numerator/divisor+'/'+denominator/divisor,flipped?own-N+2*e:e+2*(own-N)]) row.insertCell().textContent=value;
+    if (candidates.has(word)) {
+      const comparison = best.length ? numerator*best[0][2]-denominator*best[0][1] : 1;
+      if (comparison>0) best = [];
+      if (comparison>=0) best.push([word,numerator,denominator]);
+    }
+  }
+  statusOutput.textContent='Optimal legal '+(flipped?'flipped':'ordinary')+' reply: '+best.map(entry=>entry[0]).join(', ')+'.';
+}
+document.querySelector('#form').addEventListener('submit',calculate);
+calculate();
+</script></html>
