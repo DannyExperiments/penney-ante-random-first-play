@@ -1,0 +1,3 @@
+'FairWord.is_period' depends on axioms: [propext, Quot.sound]
+'FairWord.recover_prefix' depends on axioms: [propext, Quot.sound]
+'FairWord.recover_word' depends on axioms: [propext, Quot.sound]

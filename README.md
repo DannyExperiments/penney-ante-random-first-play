@@ -1,5 +1,6 @@
 # Random First Play in the Penney-Ante Game
 
+[![Lean · periodic word bijection](https://github.com/DannyExperiments/penney-ante-random-first-play/actions/workflows/lean.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/penney-ante-random-first-play/actions/workflows/lean.yml)
 [![Repository verification](https://github.com/DannyExperiments/penney-ante-random-first-play/actions/workflows/verify.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/penney-ante-random-first-play/actions/workflows/verify.yml)
 [![Replay verification](https://github.com/DannyExperiments/penney-ante-random-first-play/actions/workflows/replay.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/penney-ante-random-first-play/actions/workflows/replay.yml)
 [![PDF build](https://github.com/DannyExperiments/penney-ante-random-first-play/actions/workflows/pdf.yml/badge.svg?branch=main)](https://github.com/DannyExperiments/penney-ante-random-first-play/actions/workflows/pdf.yml)
@@ -20,3 +21,7 @@ The ordinary best reply prepends one of two bits to W, the first word with its f
 ## Verification
 
 Exact rational averages through n = 12, all possible replies through n = 7, and 3,160 two-period graphs at the Fine–Wilf threshold. The absorbing-chain cross-check covers all 1,288 distinct ordered pairs for n = 3–5. The headline result has an analytic proof. Run \`python3 verification/src/replay.py\` for the finite checks. [Expected output](verification/logs/replay.txt) · [Reproducibility](REPRODUCIBILITY.md) · [Citation](CITATION.cff)
+
+## Lean verification
+
+For any finite length n, period p between one and n, and alphabet, periodic extension and restriction to the first p letters are inverse between length-p words and p-periodic length-n words. This gives the counting bijection for a single border of length n-p. The simultaneous-border argument and optimal-reply asymptotic remain in the paper. [Source and replay](formalization/README.md)
